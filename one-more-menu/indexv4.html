@@ -1,0 +1,1169 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#240A08" />
+  <title>One More | Menu</title>
+
+  <style>
+    :root{
+      --bg0:#240A08;
+      --bg1:#4A1410;
+      --bg2:#7A2916;
+      --stroke: rgba(242,230,216,.14);
+      --text:#F2E6D8;
+      --muted: rgba(242,230,216,.78);
+      --gold:#C9A24D;
+      --shadow: 0 16px 44px rgba(0,0,0,.38);
+      --r: 18px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    html{ scroll-behavior: smooth; }
+    body{
+      margin:0;
+      color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", sans-serif;
+      background:
+        radial-gradient(1200px 700px at 18% 0%, rgba(201,162,77,.20), transparent 55%),
+        radial-gradient(900px 520px at 92% 8%, rgba(242,230,216,.10), transparent 58%),
+        linear-gradient(180deg, var(--bg0), var(--bg2) 58%, #37110D 100%);
+      overflow-x:hidden;
+    }
+
+    body:not(.ready) .app{
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    body.ready .app{
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity .32s ease, transform .32s ease;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+
+    .bg-columns{
+      position: fixed;
+      inset: 0;
+      pointer-events:none;
+      z-index: 0;
+      opacity: 1;
+    }
+    .bg-col{
+      position:absolute;
+      top:-3vh;
+      bottom:-3vh;
+      width:min(360px, 30vw);
+      max-width: 420px;
+      background-image: url("assets/column.png");
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      opacity: .22;
+      filter: blur(4px) saturate(.80) contrast(1.06) brightness(.86);
+      mix-blend-mode: soft-light;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 10%, black 78%, transparent 92%);
+      mask-image: linear-gradient(180deg, transparent 0%, black 10%, black 78%, transparent 92%);
+    }
+    .bg-col.left{ left:-54px; }
+    .bg-col.right{ right:-54px; transform: scaleX(-1); }
+
+    .app{
+      position: relative;
+      z-index: 1;
+      min-height: 100%;
+      will-change: transform, opacity;
+    }
+
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(180deg, rgba(36,10,8,.94), rgba(36,10,8,.66));
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(242,230,216,.10);
+    }
+    .topbar-inner{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:flex-end;
+      gap:10px;
+      min-width: 180px;
+    }
+    .brand-mark{
+      width: 10px;
+      height: 34px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--gold), rgba(201,162,77,.20));
+      box-shadow: 0 10px 26px rgba(201,162,77,.18);
+      opacity:.95;
+    }
+    .brand-text{
+      display:flex;
+      flex-direction:column;
+      line-height:1.05;
+    }
+    .brand-text .name{
+      font-weight: 950;
+      letter-spacing: .9px;
+      font-size: 18px;
+    }
+    .brand-text .tag{
+      color: rgba(242,230,216,.72);
+      font-size: 12px;
+      margin-top: 3px;
+      letter-spacing: .15px;
+    }
+
+    .actions{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      width: 62%;
+      max-width: 620px;
+      min-width: 160px;
+    }
+
+    .btn{
+      border: 1px solid var(--stroke);
+      background: rgba(0,0,0,.14);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 14px;
+      cursor:pointer;
+      user-select:none;
+      transition: transform .08s ease, background .16s ease, border-color .16s ease, opacity .18s ease;
+      font-weight: 950;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .btn:hover{ background: rgba(0,0,0,.20); }
+    .btn:active{ transform: scale(.98); }
+    .btn-gold{
+      border-color: rgba(201,162,77,.46);
+      background: rgba(201,162,77,.12);
+    }
+
+    .search{
+      width:100%;
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--stroke);
+      background: rgba(0,0,0,.14);
+      color: var(--text);
+      outline:none;
+      transition: background .16s ease, border-color .16s ease;
+    }
+    .search::placeholder{ color: rgba(242,230,216,.55); }
+    .search:focus{ border-color: rgba(201,162,77,.38); background: rgba(0,0,0,.18); }
+
+    .lang{
+      display:flex;
+      align-items:center;
+      border: 1px solid rgba(242,230,216,.12);
+      background: rgba(0,0,0,.12);
+      border-radius: 14px;
+      overflow:hidden;
+      flex: 0 0 auto;
+    }
+    .lang button{
+      border:0;
+      background: transparent;
+      color: rgba(242,230,216,.74);
+      padding: 10px 12px;
+      font-weight: 950;
+      font-size: 12px;
+      cursor:pointer;
+      transition: background .16s ease, color .16s ease, opacity .18s ease;
+    }
+    .lang button.active{
+      color: rgba(242,230,216,.96);
+      background: rgba(201,162,77,.14);
+    }
+
+    .wrap{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px 14px 92px;
+    }
+
+    .view{ display:none; animation: fadeUp .20s ease both; }
+    .view.active{ display:block; }
+    @keyframes fadeUp{
+      from{ opacity:0; transform: translateY(8px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    .fade-swap{
+      animation: fadeSwap .18s ease both;
+    }
+    @keyframes fadeSwap{
+      from{ opacity:.55; transform: translateY(4px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    .hero{
+      margin-top: 16px;
+      border: 1px solid var(--stroke);
+      border-radius: var(--r);
+      overflow:hidden;
+      background:
+        radial-gradient(900px 420px at 10% 0%, rgba(201,162,77,.20), transparent 60%),
+        linear-gradient(135deg, rgba(0,0,0,.24), rgba(0,0,0,.10));
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .hero-inner{
+      padding: 18px 16px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 16px;
+    }
+    .hero h1{
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: .2px;
+      font-weight: 950;
+    }
+    .hero p{
+      margin: 8px 0 0;
+      color: rgba(242,230,216,.78);
+      font-size: 13px;
+      line-height: 1.35;
+      max-width: 620px;
+    }
+
+    .grid{
+      margin-top: 14px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 860px){
+      .grid{ grid-template-columns: repeat(2, 1fr); }
+      .actions{ width: 68%; }
+    }
+    @media (max-width: 480px){
+      .grid{ grid-template-columns: 1fr; }
+      .actions{ width: 70%; }
+      .brand{ min-width: 150px; }
+    }
+
+    .card{
+      border: 1px solid var(--stroke);
+      border-radius: var(--r);
+      box-shadow: 0 12px 34px rgba(0,0,0,.30);
+      overflow:hidden;
+      cursor:pointer;
+      transition: transform .12s ease, border-color .18s ease;
+      min-height: 140px;
+      position: relative;
+      background: rgba(0,0,0,.16);
+    }
+    .card:hover{
+      transform: translateY(-2px);
+      border-color: rgba(201,162,77,.40);
+    }
+
+    .card-media{
+      position:absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 1;
+      filter: saturate(1.05) contrast(1.05);
+      transform: scale(1.02);
+    }
+
+    .card-overlay{
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.20), rgba(0,0,0,.74)),
+        radial-gradient(520px 190px at 22% 8%, rgba(201,162,77,.16), transparent 70%);
+    }
+
+    .card-inner{
+      position:relative;
+      padding: 14px 14px 12px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 12px;
+      min-height: 140px;
+    }
+
+    .card-title{
+      display:flex;
+      flex-direction:column;
+      gap: 6px;
+      max-width: 72%;
+    }
+    .card-title strong{
+      font-size: 15px;
+      letter-spacing:.2px;
+      font-weight: 950;
+    }
+    .card-title span{
+      font-size: 12px;
+      color: rgba(242,230,216,.88);
+      line-height: 1.25;
+    }
+
+    .pill{
+      border: 1px solid rgba(201,162,77,.34);
+      background: rgba(0,0,0,.18);
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 950;
+      color: rgba(242,230,216,.92);
+      white-space: nowrap;
+      box-shadow: 0 10px 22px rgba(0,0,0,.22);
+    }
+
+    .cat-hero{
+      margin-top: 16px;
+      border-radius: var(--r);
+      border: 1px solid var(--stroke);
+      overflow:hidden;
+      position: relative;
+      box-shadow: var(--shadow);
+      background: rgba(0,0,0,.18);
+    }
+    .cat-media{
+      position:absolute;
+      inset:0;
+      background-size: cover;
+      background-position: center;
+      opacity: 1;
+      filter: saturate(1.05) contrast(1.05);
+      transform: scale(1.02);
+    }
+    .cat-overlay{
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.24), rgba(0,0,0,.80)),
+        radial-gradient(860px 320px at 12% 0%, rgba(201,162,77,.18), transparent 70%);
+    }
+    .cat-hero-inner{
+      position:relative;
+      padding: 18px 16px;
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap: 14px;
+      min-height: 150px;
+    }
+    .cat-title{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .cat-title h2{
+      margin:0;
+      font-size: 18px;
+      letter-spacing: .2px;
+      font-weight: 950;
+    }
+    .cat-title .sub{
+      color: rgba(242,230,216,.86);
+      font-size: 12px;
+      max-width: 720px;
+      line-height:1.35;
+    }
+
+    section.menu{
+      margin-top: 12px;
+      border: 1px solid var(--stroke);
+      border-radius: var(--r);
+      overflow:hidden;
+      background: rgba(0,0,0,.18);
+      backdrop-filter: blur(2px);
+      box-shadow: 0 12px 30px rgba(0,0,0,.20);
+    }
+    .group{
+      padding: 14px 14px 6px;
+    }
+    .group-title{
+      margin: 0 0 10px;
+      font-size: 13px;
+      font-weight: 950;
+      color: var(--gold);
+      letter-spacing: .28px;
+      text-transform: uppercase;
+    }
+
+    .item{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(242,230,216,.14);
+    }
+    .item:last-child{ border-bottom:none; }
+
+    .item-name{
+      font-weight: 950;
+      letter-spacing: .18px;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .price{
+      font-weight: 950;
+      font-size: 13px;
+      white-space: nowrap;
+      text-align:right;
+      color: var(--text);
+    }
+    .price .mut{
+      color: rgba(242,230,216,.78);
+      font-weight: 900;
+    }
+
+    .results{
+      margin-top: 12px;
+      border: 1px solid var(--stroke);
+      border-radius: var(--r);
+      overflow:hidden;
+      background: rgba(0,0,0,.16);
+      box-shadow: 0 12px 30px rgba(0,0,0,.20);
+    }
+    .res-row{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(242,230,216,.10);
+      cursor:pointer;
+      transition: background .14s ease;
+    }
+    .res-row:hover{ background: rgba(0,0,0,.18); }
+    .res-row:last-child{ border-bottom:none; }
+    .res-left{
+      display:flex;
+      flex-direction:column;
+      gap: 5px;
+      min-width: 0;
+    }
+    .res-name{
+      font-weight: 950;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .16px;
+      white-space: nowrap;
+      overflow:hidden;
+      text-overflow: ellipsis;
+      max-width: 70vw;
+    }
+    .res-meta{
+      font-size: 12px;
+      color: rgba(242,230,216,.78);
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .chip{
+      border: 1px solid rgba(201,162,77,.34);
+      background: rgba(0,0,0,.16);
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 11px;
+      color: rgba(242,230,216,.90);
+    }
+
+    .to-top{
+      position: fixed;
+      right: 14px;
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      z-index: 80;
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      border: 1px solid rgba(201,162,77,.46);
+      background: rgba(0,0,0,.24);
+      box-shadow: 0 14px 32px rgba(0,0,0,.40);
+      display:none;
+      place-items:center;
+      cursor:pointer;
+      transition: transform .10s ease, background .18s ease, opacity .18s ease;
+    }
+    .to-top:hover{ background: rgba(0,0,0,.32); }
+    .to-top:active{ transform: scale(.98); }
+    .to-top svg{ width: 18px; height: 18px; }
+
+    footer{
+      margin-top: 14px;
+      color: rgba(242,230,216,.68);
+      font-size: 12px;
+      text-align:center;
+      padding-bottom: 10px;
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html{ scroll-behavior: auto; }
+      body.ready .app{ transition: none; }
+      .view{ animation: none; }
+      .card{ transition:none; }
+      .btn{ transition:none; }
+      .to-top{ transition:none; }
+      .fade-swap{ animation:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-columns">
+    <div class="bg-col left"></div>
+    <div class="bg-col right"></div>
+  </div>
+
+  <div class="app" id="appRoot">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark"></div>
+          <div class="brand-text">
+            <div class="name">ONE MORE</div>
+            <div class="tag" id="tagline">Cocktail, wine and more.</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-gold" id="backBtn" style="display:none;">←</button>
+          <input id="search" class="search" placeholder="" />
+          <div class="lang" role="group" aria-label="Language">
+            <button type="button" id="langTr" class="active">TR</button>
+            <button type="button" id="langEn">EN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main class="wrap">
+      <div id="homeView" class="view active">
+        <div class="hero">
+          <div class="hero-inner">
+            <div>
+              <h1 id="homeTitle"></h1>
+              <p id="homeDesc"></p>
+            </div>
+          </div>
+        </div>
+
+        <div id="categoryGrid" class="grid"></div>
+        <div id="resultsBox" class="results" style="display:none;"></div>
+
+        <footer id="footerText"></footer>
+      </div>
+
+      <div id="catView" class="view">
+        <div class="cat-hero">
+          <div class="cat-media" id="catMedia"></div>
+          <div class="cat-overlay"></div>
+          <div class="cat-hero-inner">
+            <div class="cat-title">
+              <h2 id="catTitle"></h2>
+              <div class="sub" id="catSub"></div>
+            </div>
+          </div>
+        </div>
+
+        <section class="menu" id="catMenu"></section>
+
+        <footer id="footerText2"></footer>
+      </div>
+    </main>
+
+    <button class="to-top" id="toTop" aria-label="Top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="rgba(242,230,216,.95)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5"/>
+        <path d="M6 11l6-6 6 6"/>
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    const ui = {
+      tr: {
+        tagline: "Cocktail, wine and more.",
+        homeTitle: "Menü",
+        homeDesc: "Kategoriyi seç ya da arama yap. QR menü için hızlı ve temiz deneyim.",
+        back: "← Kategoriler",
+        searchHome: "Ara: negroni, jameson, latte...",
+        searchCat: "Bu kategoride ara...",
+        view: "Görüntüle",
+        noResultsTitle: "Sonuç bulunamadı",
+        noResultsDesc: "Farklı bir kelime dene.",
+        footer: "One More • Çanakkale",
+        priceSingle: "Single",
+        priceDouble: "Double",
+        priceGlass: "Kadeh",
+        priceBottle: "Şişe"
+      },
+      en: {
+        tagline: "Cocktail, wine and more.",
+        homeTitle: "Menu",
+        homeDesc: "Pick a category or search. Fast and clean QR menu experience.",
+        back: "← Categories",
+        searchHome: "Search: negroni, jameson, latte...",
+        searchCat: "Search in this category...",
+        view: "View",
+        noResultsTitle: "No results found",
+        noResultsDesc: "Try a different keyword.",
+        footer: "One More • Çanakkale",
+        priceSingle: "Single",
+        priceDouble: "Double",
+        priceGlass: "Glass",
+        priceBottle: "Bottle"
+      }
+    };
+
+    const media = {
+      cocktails: { src:"assets/cocktails.webp", pos:"50% 55%", fx:"" },
+      spirits: { src:"assets/spirits.webp", pos:"50% 52%", fx:"" },
+      shots: { src:"assets/shots.webp", pos:"50% 62%", fx:"filter:brightness(1.35) contrast(1.06) saturate(1.05);" },
+      beerwine: { src:"assets/beerwine.webp", pos:"50% 55%", fx:"" },
+      coffee: { src:"assets/coffee.webp", pos:"50% 55%", fx:"" },
+      snackssoft: { src:"assets/snackssoft.webp", pos:"60% 55%", fx:"" }
+    };
+
+    const menuData = [
+      {
+        key: "cocktails",
+        title: { tr:"Cocktails", en:"Cocktails" },
+        subtitle: { tr:"Classic • Signature • Sıcak • Mocktail", en:"Classic • Signature • Hot • Mocktails" },
+        tileDesc: { tr:"Klasik ve imza kokteyller", en:"Classic & signature cocktails" },
+        groups: [
+          { title:{ tr:"Classic Cocktails", en:"Classic Cocktails" }, items: [
+            { tr:"NEGRONI", en:"NEGRONI", price: 450 },
+            { tr:"MUNICH NEGRONI", en:"MUNICH NEGRONI", price: 490 },
+            { tr:"MANHATTAN", en:"MANHATTAN", price: 470 },
+            { tr:"OLD FASHIONED", en:"OLD FASHIONED", price: 470 },
+            { tr:"SAZERAC", en:"SAZERAC", price: 490 },
+            { tr:"COSMOPOLITAN", en:"COSMOPOLITAN", price: 450 },
+            { tr:"MARGARITA", en:"MARGARITA", price: 450 },
+            { tr:"DRY MARTINI", en:"DRY MARTINI", price: 470 },
+            { tr:"APPLE MARTINI", en:"APPLE MARTINI", price: 450 },
+            { tr:"ELDER FLOWER MARTINI", en:"ELDERFLOWER MARTINI", price: 450 },
+            { tr:"APEROL SPRITZ", en:"APEROL SPRITZ", price: 470 },
+            { tr:"MOJITO", en:"MOJITO", price: 450 },
+            { tr:"JAGER MOJITO", en:"JAGER MOJITO", price: 450 },
+            { tr:"SANGRIA RED", en:"SANGRIA RED", price: 380 },
+            { tr:"SANGRIA WHITE", en:"SANGRIA WHITE", price: 380 },
+            { tr:"LONG ISLAND", en:"LONG ISLAND", price: 500 },
+            { tr:"WHISKEY SOUR", en:"WHISKEY SOUR", price: 450 },
+            { tr:"ESPRESSO MARTINI", en:"ESPRESSO MARTINI", price: 450 }
+          ]},
+          { title:{ tr:"Signature Cocktails", en:"Signature Cocktails" }, items: [
+            { tr:"ELSA", en:"ELSA", price: 470 },
+            { tr:"BUDAPEŞTE", en:"BUDAPEST", price: 470 },
+            { tr:"IMPERIUM", en:"IMPERIUM", price: 470 },
+            { tr:"ERESHKIGAL", en:"ERESHKIGAL", price: 470 },
+            { tr:"ROUTE 66", en:"ROUTE 66", price: 470 },
+            { tr:"TAYTIS", en:"TAYTIS", price: 550 },
+            { tr:"SAURON", en:"SAURON", price: 470 },
+            { tr:"KRAKEN", en:"KRAKEN", price: 470 }
+          ]},
+          { title:{ tr:"Sıcak Kokteyller", en:"Hot Cocktails" }, items: [
+            { tr:"BAILEYS COFFEE", en:"BAILEYS COFFEE", price: 400 },
+            { tr:"IRISH COFFEE", en:"IRISH COFFEE", price: 410 },
+            { tr:"SICAK ŞARAP", en:"MULLED WINE", price: 250 }
+          ]},
+          { title:{ tr:"Mocktails", en:"Mocktails" }, items: [
+            { tr:"BUBBLES (TATLI)", en:"BUBBLES (SWEET)", price: 300 },
+            { tr:"BLOSSOM (TATLI-EKŞİ)", en:"BLOSSOM (SWEET-SOUR)", price: 300 },
+            { tr:"BUTTERCUP (EKŞİ)", en:"BUTTERCUP (SOUR)", price: 300 }
+          ]}
+        ]
+      },
+      {
+        key: "spirits",
+        title: { tr:"Spirits", en:"Spirits" },
+        subtitle: { tr:"Vodka • Gin • Tequila • Rom • Whiskey • Liquors • Aperitive", en:"Vodka • Gin • Tequila • Rum • Whiskey • Liqueurs • Aperitif" },
+        tileDesc: { tr:"İçkiler (Single/Double)", en:"Spirits (Single/Double)" },
+        groups: [
+          { title:{ tr:"Vodka", en:"Vodka" }, items: [
+            { tr:"ABSOLUT (SOFT)", en:"ABSOLUT (SOFT)", sd:{ single:350, double:500 } },
+            { tr:"ABSOLUT + ENERJİ", en:"ABSOLUT + ENERGY", sd:{ single:370, double:520 } },
+            { tr:"ABSOLUT PEARS", en:"ABSOLUT PEARS", sd:{ single:310, double:440 } },
+            { tr:"ABSOLUT MANDARIN", en:"ABSOLUT MANDARIN", sd:{ single:310, double:440 } },
+            { tr:"ABSOLUT CITRON", en:"ABSOLUT CITRON", sd:{ single:310, double:440 } },
+            { tr:"BELVEDERE", en:"BELVEDERE", sd:{ single:640, double:940 } }
+          ]},
+          { title:{ tr:"Gin", en:"Gin" }, items: [
+            { tr:"BEEFEATER (SOFT)", en:"BEEFEATER (SOFT)", sd:{ single:350, double:500 } },
+            { tr:"BEEFEATER PINK", en:"BEEFEATER PINK", sd:{ single:310, double:440 } }
+          ]},
+          { title:{ tr:"Tequila", en:"Tequila" }, items: [
+            { tr:"OLMECA SILVER", en:"OLMECA SILVER", sd:{ single:310, double:440 } },
+            { tr:"OLMECA GOLD", en:"OLMECA GOLD", sd:{ single:350, double:500 } }
+          ]},
+          { title:{ tr:"Rom", en:"Rum" }, items: [
+            { tr:"HAVANA 3 ANOS", en:"HAVANA 3 ANOS", sd:{ single:310, double:440 } },
+            { tr:"BACARDI", en:"BACARDI", sd:{ single:360, double:510 } }
+          ]},
+          { title:{ tr:"Whiskey • Speyside", en:"Whiskey • Speyside" }, items: [
+            { tr:"GLENLIVET 12", en:"GLENLIVET 12", sd:{ single:590, double:840 } },
+            { tr:"CARDHU", en:"CARDHU", sd:{ single:650, double:870 } },
+            { tr:"ABERLOUR 12", en:"ABERLOUR 12", sd:{ single:690, double:990 } }
+          ]},
+          { title:{ tr:"Whiskey • Island", en:"Whiskey • Island" }, items: [
+            { tr:"TALISKER", en:"TALISKER", sd:{ single:670, double:890 } }
+          ]},
+          { title:{ tr:"Whiskey • Scotch", en:"Whiskey • Scotch" }, items: [
+            { tr:"CHIVAS 12", en:"CHIVAS 12", sd:{ single:310, double:440 } },
+            { tr:"BALLANTINES FINEST", en:"BALLANTINE'S FINEST", sd:{ single:360, double:510 } },
+            { tr:"J.W. BLACK LABEL", en:"J.W. BLACK LABEL", sd:{ single:480, double:570 } },
+            { tr:"J.W. RED LABEL", en:"J.W. RED LABEL", sd:{ single:480, double:570 } }
+          ]},
+          { title:{ tr:"Whiskey • Irish", en:"Whiskey • Irish" }, items: [
+            { tr:"JAMESON", en:"JAMESON", sd:{ single:360, double:510 } },
+            { tr:"JAMESON CASK-MASK", en:"JAMESON CASK-MASK", sd:{ single:400, double:550 } }
+          ]},
+          { title:{ tr:"Whiskey • American", en:"Whiskey • American" }, items: [
+            { tr:"JIM BEAM", en:"JIM BEAM", sd:{ single:370, double:500 } },
+            { tr:"JACK DANIELS NO 7", en:"JACK DANIEL'S NO.7", sd:{ single:460, double:600 } }
+          ]},
+          { title:{ tr:"Liquors", en:"Liqueurs" }, items: [
+            { tr:"MALIBU", en:"MALIBU", sd:{ single:330, double:480 } },
+            { tr:"TRIPLE SEC", en:"TRIPLE SEC", sd:{ single:480, double:610 } },
+            { tr:"SAFARI", en:"SAFARI", sd:{ single:330, double:480 } },
+            { tr:"LIMONCELLO", en:"LIMONCELLO", sd:{ single:350, double:500 } },
+            { tr:"KAHLUA", en:"KAHLUA", sd:{ single:350, double:500 } },
+            { tr:"BAILEYS", en:"BAILEYS", sd:{ single:350, double:500 } },
+            { tr:"JAGER", en:"JAGER", sd:{ single:350, double:470 } },
+            { tr:"AMERETTO", en:"AMARETTO", sd:{ single:370, double:520 } }
+          ]},
+          { title:{ tr:"Aperitive", en:"Aperitif" }, items: [
+            { tr:"GARRONE BIANCO", en:"GARRONE BIANCO", sd:{ single:350, double:500 } },
+            { tr:"GARRONE ROSSO", en:"GARRONE ROSSO", sd:{ single:350, double:500 } },
+            { tr:"GARRONE EXTRA DRY", en:"GARRONE EXTRA DRY", sd:{ single:350, double:500 } },
+            { tr:"CAMPARI", en:"CAMPARI", sd:{ single:350, double:500 } },
+            { tr:"APEROL", en:"APEROL", sd:{ single:350, double:500 } }
+          ]}
+        ]
+      },
+      {
+        key: "shots",
+        title: { tr:"Shots", en:"Shots" },
+        subtitle: { tr:"Tek • 6’lı • 12’li", en:"Single • Set of 6 • Set of 12" },
+        tileDesc: { tr:"Shot & set", en:"Shot & sets" },
+        groups: [
+          { title:{ tr:"Shot", en:"Shots" }, items: [
+            { tr:"OLMECA SILVER", en:"OLMECA SILVER", price: 200 },
+            { tr:"OLMECA SILVER 6’LI", en:"OLMECA SILVER (6)", price: 1000 },
+            { tr:"OLMECA GOLD", en:"OLMECA GOLD", price: 240 },
+            { tr:"OLMECA GOLD 6’LI", en:"OLMECA GOLD (6)", price: 1200 },
+            { tr:"JAGER", en:"JAGER", price: 250 },
+            { tr:"JAGER 6’LI", en:"JAGER (6)", price: 1250 },
+            { tr:"JAMESON", en:"JAMESON", price: 220 },
+            { tr:"JAMESON 6’LI", en:"JAMESON (6)", price: 1100 },
+            { tr:"HAVANA", en:"HAVANA", price: 200 },
+            { tr:"HAVANA 6’LI", en:"HAVANA (6)", price: 1000 },
+            { tr:"KOKTEYL SHOT 6’LI", en:"COCKTAIL SHOTS (6)", price: 500 },
+            { tr:"KOKTEYL SHOT 12’LI", en:"COCKTAIL SHOTS (12)", price: 900 }
+          ]}
+        ]
+      },
+      {
+        key: "beerwine",
+        title: { tr:"Beer & Wine", en:"Beer & Wine" },
+        subtitle: { tr:"Bira • Şarap", en:"Beer • Wine" },
+        tileDesc: { tr:"Kadeh/Şişe", en:"Glass/Bottle" },
+        groups: [
+          { title:{ tr:"Beer", en:"Beer" }, items: [
+            { tr:"CARLSBERG FIÇI 33CL", en:"CARLSBERG DRAFT 33CL", price: 150 },
+            { tr:"CARLSBERG FIÇI 50CL", en:"CARLSBERG DRAFT 50CL", price: 180 },
+            { tr:"TUBORG 50CL", en:"TUBORG 50CL", price: 250 },
+            { tr:"CARLSBERG 50CL", en:"CARLSBERG 50CL", price: 270 },
+            { tr:"WEIHENSTEPHANER", en:"WEIHENSTEPHANER", price: 370 },
+            { tr:"SOL", en:"SOL", price: 370 }
+          ]},
+          { title:{ tr:"Wine", en:"Wine" }, items: [
+            { tr:"KİLİTBAHİR BEYAZ/KIRMIZI/ROSE", en:"KİLİTBAHİR WHITE/RED/ROSE", kd:{ kadeh:250, sise:1000 } },
+            { tr:"KABATEPE BEYAZ/KIRMIZI/ROSE", en:"KABATEPE WHITE/RED/ROSE", kd:{ kadeh:290, sise:1200 } }
+          ]}
+        ]
+      },
+      {
+        key: "coffee",
+        title: { tr:"Coffee", en:"Coffee" },
+        subtitle: { tr:"Sıcak • Soğuk", en:"Hot • Iced" },
+        tileDesc: { tr:"Kahveler", en:"Coffee drinks" },
+        groups: [
+          { title:{ tr:"Coffee’s", en:"Coffee" }, items: [
+            { tr:"ESPRESSO DOUBLE", en:"DOUBLE ESPRESSO", price: 120 },
+            { tr:"ESPRESSO", en:"ESPRESSO", price: 150 },
+            { tr:"AMERICANO", en:"AMERICANO", price: 170 },
+            { tr:"FİLTRE KAHVE", en:"FILTER COFFEE", price: 150 },
+            { tr:"LATTE CAPPUCINO", en:"LATTE / CAPPUCCINO", price: 170 },
+            { tr:"MOCHA CARAMEL", en:"CARAMEL MOCHA", price: 170 },
+            { tr:"LATTE WHITE", en:"WHITE LATTE", price: 200 },
+            { tr:"MOCHA", en:"MOCHA", price: 200 },
+            { tr:"TÜRK KAHVESİ", en:"TURKISH COFFEE", price: 150 }
+          ]},
+          { title:{ tr:"Ice Coffee", en:"Iced Coffee" }, items: [
+            { tr:"ICE AMERICANO", en:"ICED AMERICANO", price: 170 },
+            { tr:"ICE FİLTRE KAHVE", en:"ICED FILTER COFFEE", price: 170 },
+            { tr:"ICE LATTE", en:"ICED LATTE", price: 200 },
+            { tr:"ICE CARAMEL LATTE", en:"ICED CARAMEL LATTE", price: 220 },
+            { tr:"ICE MOCHA", en:"ICED MOCHA", price: 200 },
+            { tr:"ICE WHITE MOCHA", en:"ICED WHITE MOCHA", price: 220 },
+            { tr:"COLD BREW", en:"COLD BREW", price: 200 }
+          ]}
+        ]
+      },
+      {
+        key: "snackssoft",
+        title: { tr:"Snacks & Soft", en:"Snacks & Soft" },
+        subtitle: { tr:"Atıştırmalık • Soft Drinks", en:"Snacks • Soft Drinks" },
+        tileDesc: { tr:"Yemek & soft", en:"Food & soft drinks" },
+        groups: [
+          { title:{ tr:"Snacks", en:"Snacks" }, items: [
+            { tr:"PATATES KIZARTMASI", en:"FRENCH FRIES", price: 200 },
+            { tr:"TUZLU FISTIK", en:"SALTED PEANUTS", price: 100 },
+            { tr:"KARIŞIK ÇEREZ", en:"MIXED NUTS", price: 150 },
+            { tr:"ŞARKÜTERİ TABAĞI", en:"CHARCUTERIE PLATE", price: 600 },
+            { tr:"CRISPY CHICKEN", en:"CRISPY CHICKEN", price: 280 },
+            { tr:"COMBO SEPETİ", en:"COMBO BASKET", price: 480 },
+            { tr:"MARGARITA PIZZA", en:"MARGHERITA PIZZA", price: 300 },
+            { tr:"MULTISTRADA PIZZA", en:"MULTISTRADA PIZZA", price: 350 }
+          ]},
+          { title:{ tr:"Soft Drinks", en:"Soft Drinks" }, items: [
+            { tr:"SU", en:"WATER", price: 50 },
+            { tr:"SODA", en:"SPARKLING WATER", price: 70 },
+            { tr:"ENERJİ İÇECEĞİ", en:"ENERGY DRINK", price: 180 },
+            { tr:"TONİK", en:"TONIC", price: 120 },
+            { tr:"COCA COLA / ZERO", en:"COCA-COLA / ZERO", price: 110 },
+            { tr:"SPRITE", en:"SPRITE", price: 110 },
+            { tr:"ZENCEFİLLİ GAZOZ", en:"GINGER SODA", price: 110 },
+            { tr:"CHURCHILL", en:"CHURCHILL", price: 90 }
+          ]}
+        ]
+      }
+    ];
+
+    const appRoot = document.getElementById("appRoot");
+    const gridEl = document.getElementById("categoryGrid");
+    const homeView = document.getElementById("homeView");
+    const catView  = document.getElementById("catView");
+    const backBtn  = document.getElementById("backBtn");
+    const searchEl = document.getElementById("search");
+    const resultsBox = document.getElementById("resultsBox");
+    const catTitle = document.getElementById("catTitle");
+    const catSub   = document.getElementById("catSub");
+    const catMenu  = document.getElementById("catMenu");
+    const catMedia = document.getElementById("catMedia");
+    const homeTitle = document.getElementById("homeTitle");
+    const homeDesc  = document.getElementById("homeDesc");
+    const taglineEl = document.getElementById("tagline");
+    const footerText = document.getElementById("footerText");
+    const footerText2 = document.getElementById("footerText2");
+    const langTrBtn = document.getElementById("langTr");
+    const langEnBtn = document.getElementById("langEn");
+    const toTop = document.getElementById("toTop");
+
+    let currentCategory = null;
+    let lang = (localStorage.getItem("oneMoreLang") || "tr").toLowerCase() === "en" ? "en" : "tr";
+
+    const TL = (n) => `${n}₺`;
+    const norm = (s) => (s || "").toString().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+
+    function t(key){ return (ui[lang] && ui[lang][key]) || ui.tr[key] || ""; }
+
+    function withTransition(fn){
+      if (document.startViewTransition){
+        document.startViewTransition(() => { fn(); });
+        return;
+      }
+      appRoot.classList.remove("fade-swap");
+      void appRoot.offsetWidth;
+      appRoot.classList.add("fade-swap");
+      fn();
+    }
+
+    function setLang(next){
+      const nx = next === "en" ? "en" : "tr";
+      if (nx === lang) return;
+      lang = nx;
+      localStorage.setItem("oneMoreLang", lang);
+      langTrBtn.classList.toggle("active", lang === "tr");
+      langEnBtn.classList.toggle("active", lang === "en");
+      withTransition(() => {
+        applyUIText();
+        renderFromRoute(true);
+      });
+    }
+
+    function applyUIText(){
+      taglineEl.textContent = t("tagline");
+      homeTitle.textContent = t("homeTitle");
+      homeDesc.textContent = t("homeDesc");
+      footerText.textContent = t("footer");
+      footerText2.textContent = t("footer");
+      backBtn.textContent = t("back");
+      searchEl.placeholder = currentCategory ? t("searchCat") : t("searchHome");
+    }
+
+    function formatPrice(item){
+      if(item.sd){
+        return `<span class="mut">${t("priceSingle")}</span> ${TL(item.sd.single)} <span class="mut">/ ${t("priceDouble")}</span> ${TL(item.sd.double)}`;
+      }
+      if(item.kd){
+        return `<span class="mut">${t("priceGlass")}</span> ${TL(item.kd.kadeh)} <span class="mut">/ ${t("priceBottle")}</span> ${TL(item.kd.sise)}`;
+      }
+      return `${TL(item.price)}`;
+    }
+
+    function nameOf(item){
+      return (lang === "en" ? (item.en || item.tr) : item.tr) || "";
+    }
+
+    function cardStyleFor(key){
+      const m = media[key] || {};
+      const bg = m.src ? `background-image:url('${m.src}');` : "";
+      const pos = `background-position:${m.pos || "50% 50%"};`;
+      const fx = m.fx || "";
+      return `${bg}${pos}${fx}`;
+    }
+
+    function showView(which){
+      homeView.classList.remove("active");
+      catView.classList.remove("active");
+
+      if(which === "home"){
+        homeView.classList.add("active");
+        backBtn.style.display = "none";
+        searchEl.placeholder = t("searchHome");
+      }else{
+        catView.classList.add("active");
+        backBtn.style.display = "inline-block";
+        searchEl.placeholder = t("searchCat");
+      }
+    }
+
+    function renderHome(){
+      resultsBox.style.display = "none";
+      resultsBox.innerHTML = "";
+      gridEl.style.display = "grid";
+      gridEl.innerHTML = "";
+
+      menuData.forEach(sec=>{
+        const el = document.createElement("div");
+        el.className = "card";
+        el.onclick = () => setHash(`#/cat/${sec.key}`);
+
+        el.innerHTML = `
+          <div class="card-media" style="${cardStyleFor(sec.key)}"></div>
+          <div class="card-overlay"></div>
+          <div class="card-inner">
+            <div class="card-title">
+              <strong>${(sec.title && sec.title[lang]) || (sec.title && sec.title.tr) || ""}</strong>
+              <span>${(sec.tileDesc && sec.tileDesc[lang]) || (sec.tileDesc && sec.tileDesc.tr) || ""}</span>
+            </div>
+            <div class="pill">${t("view")}</div>
+          </div>
+        `;
+        gridEl.appendChild(el);
+      });
+    }
+
+    function renderCategory(key, query=""){
+      const sec = menuData.find(s=>s.key===key);
+      if(!sec){
+        currentCategory = null;
+        showView("home");
+        renderHome();
+        return;
+      }
+
+      catTitle.textContent = (sec.title && sec.title[lang]) || (sec.title && sec.title.tr) || "";
+      catSub.textContent = (sec.subtitle && sec.subtitle[lang]) || (sec.subtitle && sec.subtitle.tr) || "";
+      catMedia.setAttribute("style", cardStyleFor(key));
+
+      const q = norm(query.trim());
+      catMenu.innerHTML = "";
+
+      sec.groups.forEach(g=>{
+        const items = g.items.filter(it => {
+          if(!q) return true;
+          const a = norm(it.tr || "");
+          const b = norm(it.en || "");
+          return a.includes(q) || b.includes(q);
+        });
+
+        if(items.length === 0) return;
+
+        const group = document.createElement("div");
+        group.className = "group";
+        const gTitle = (g.title && g.title[lang]) || (g.title && g.title.tr) || "";
+        group.innerHTML = `<div class="group-title">${gTitle}</div>`;
+
+        items.forEach(it=>{
+          const row = document.createElement("div");
+          row.className = "item";
+          row.innerHTML = `
+            <div class="item-name">${nameOf(it)}</div>
+            <div class="price">${formatPrice(it)}</div>
+          `;
+          group.appendChild(row);
+        });
+
+        catMenu.appendChild(group);
+      });
+    }
+
+    function flattenAllItems(){
+      const out = [];
+      menuData.forEach(sec=>{
+        sec.groups.forEach(g=>{
+          g.items.forEach(it=>{
+            const catTr = (sec.title && sec.title.tr) || "";
+            const catEn = (sec.title && sec.title.en) || catTr;
+            const gTr = (g.title && g.title.tr) || "";
+            const gEn = (g.title && g.title.en) || gTr;
+
+            out.push({
+              key: sec.key,
+              catTr,
+              catEn,
+              groupTr: gTr,
+              groupEn: gEn,
+              nameTr: it.tr || "",
+              nameEn: it.en || it.tr || "",
+              priceHtml: formatPrice(it),
+              hay: norm(`${catTr} ${catEn} ${gTr} ${gEn} ${it.tr || ""} ${it.en || ""}`)
+            });
+          });
+        });
+      });
+      return out;
+    }
+
+    let allItems = flattenAllItems();
+
+    function renderGlobalResults(query){
+      const q = norm(query.trim());
+      if(!q){
+        resultsBox.style.display = "none";
+        resultsBox.innerHTML = "";
+        gridEl.style.display = "grid";
+        return;
+      }
+
+      const hits = allItems.filter(x => x.hay.includes(q)).slice(0, 40);
+
+      gridEl.style.display = "none";
+      resultsBox.style.display = "block";
+      resultsBox.innerHTML = "";
+
+      if(hits.length === 0){
+        resultsBox.innerHTML = `<div class="res-row" style="cursor:default;"><div class="res-left"><div class="res-name">${t("noResultsTitle")}</div><div class="res-meta">${t("noResultsDesc")}</div></div><div class="price"></div></div>`;
+        return;
+      }
+
+      hits.forEach(h=>{
+        const row = document.createElement("div");
+        row.className = "res-row";
+        row.onclick = () => setHash(`#/cat/${h.key}`);
+        const showName = (lang === "en" ? h.nameEn : h.nameTr) || h.nameTr || h.nameEn || "";
+        const showCat = (lang === "en" ? h.catEn : h.catTr) || h.catTr || h.catEn || "";
+        const showGroup = (lang === "en" ? h.groupEn : h.groupTr) || h.groupTr || h.groupEn || "";
+
+        row.innerHTML = `
+          <div class="res-left">
+            <div class="res-name">${showName}</div>
+            <div class="res-meta">
+              <span class="chip">${showCat}</span>
+              <span>${showGroup}</span>
+            </div>
+          </div>
+          <div class="price">${h.priceHtml}</div>
+        `;
+        resultsBox.appendChild(row);
+      });
+    }
+
+    function setHash(route){
+      location.hash = route;
+    }
+
+    function renderFromRoute(keepScroll){
+      const hash = location.hash || "#/";
+      const m = hash.match(/^#\/cat\/([a-z0-9-]+)$/i);
+
+      if(!m){
+        currentCategory = null;
+        showView("home");
+        renderHome();
+        if(searchEl.value.trim()) renderGlobalResults(searchEl.value);
+        if(!keepScroll) window.scrollTo({ top: 0, behavior: "auto" });
+        return;
+      }
+
+      currentCategory = m[1];
+      showView("cat");
+      renderCategory(currentCategory, searchEl.value || "");
+      if(!keepScroll) window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    function route(){
+      withTransition(() => renderFromRoute(false));
+    }
+
+    backBtn.addEventListener("click", ()=>{
+      searchEl.value = "";
+      setHash("#/");
+    });
+
+    searchEl.addEventListener("input", ()=>{
+      if(currentCategory){
+        renderCategory(currentCategory, searchEl.value);
+      }else{
+        renderGlobalResults(searchEl.value);
+      }
+    });
+
+    langTrBtn.addEventListener("click", ()=> setLang("tr"));
+    langEnBtn.addEventListener("click", ()=> setLang("en"));
+
+    window.addEventListener("hashchange", route);
+
+    window.addEventListener("scroll", ()=>{
+      if(window.scrollY > 520) toTop.style.display = "grid";
+      else toTop.style.display = "none";
+    });
+
+    toTop.addEventListener("click", ()=>{
+      window.scrollTo({top:0, behavior:"smooth"});
+    });
+
+    document.addEventListener("DOMContentLoaded", ()=>{
+      setLang(lang);
+      applyUIText();
+      renderFromRoute(false);
+      requestAnimationFrame(()=>{ document.body.classList.add("ready"); });
+    });
+  </script>
+</body>
+</html>

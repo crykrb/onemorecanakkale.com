@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>One More | Menü</title>
+
+  <!-- Fontları sonra seçeceğiz. Şimdilik sistem fontu. -->
+  <style>
+    :root{
+      --bg:#7B2A16;
+      --surface:#8B3A24;
+      --text:#F2E6D8;
+      --muted:#E3D1BE;
+      --gold:#C9A24D;
+      --border: rgba(242,230,216,.15);
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .container{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Top / Header */
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: linear-gradient(180deg, rgba(123,42,22,0.98), rgba(123,42,22,0.92));
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding: 14px 16px 10px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .brand{
+      display:flex;
+      flex-direction:column;
+      line-height:1.05;
+    }
+    .brand .name{
+      font-weight: 700;
+      letter-spacing: .4px;
+      font-size: 20px;
+    }
+    .brand .tag{
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .2px;
+      margin-top: 2px;
+    }
+
+    .search-wrap{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      min-width: 180px;
+      max-width: 360px;
+      width: 45%;
+    }
+    .search{
+      width:100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,.12);
+      color: var(--text);
+      outline: none;
+    }
+    .search::placeholder{ color: rgba(242,230,216,.6); }
+
+    /* Tabs */
+    .tabs{
+      display:flex;
+      gap:8px;
+      overflow:auto;
+      padding: 0 16px 12px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .tab{
+      flex: 0 0 auto;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,.10);
+      color: var(--muted);
+      cursor:pointer;
+      user-select:none;
+      font-size: 13px;
+      white-space: nowrap;
+      transition: transform .08s ease;
+    }
+    .tab:active{ transform: scale(.98); }
+    .tab.active{
+      color: var(--bg);
+      background: var(--gold);
+      border-color: rgba(0,0,0,.1);
+      font-weight: 700;
+    }
+
+    /* Sections */
+    section{
+      margin: 18px 0 26px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(0,0,0,.08);
+      overflow:hidden;
+    }
+    .section-head{
+      padding: 14px 14px 10px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(0,0,0,.06);
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .section-title{
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: .2px;
+    }
+    .section-sub{
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .group{
+      padding: 12px 14px;
+    }
+    .group-title{
+      margin: 6px 0 10px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .2px;
+      color: var(--gold);
+    }
+
+    /* Items */
+    .item{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(242,230,216,.12);
+    }
+    .item:last-child{ border-bottom:none; }
+
+    .item-left{
+      min-width: 0;
+    }
+    .item-name{
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: .1px;
+      text-transform: uppercase;
+    }
+    .item-desc{
+      margin-top: 4px;
+      color: rgba(227,209,190,.85);
+      font-size: 12px;
+      line-height: 1.35;
+      display:none; /* açıklama yok; hazır dursun */
+    }
+
+    .price{
+      text-align:right;
+      font-weight: 800;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .chips{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      align-items:flex-end;
+      white-space: nowrap;
+    }
+    .chip{
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,.10);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .chip small{
+      color: rgba(242,230,216,.7);
+      font-weight: 700;
+      margin-right: 6px;
+      letter-spacing: .2px;
+    }
+
+    footer{
+      margin: 26px 0 8px;
+      color: rgba(227,209,190,.8);
+      font-size: 12px;
+      text-align:center;
+    }
+
+    @media (max-width:560px){
+      .search-wrap{ width: 55%; min-width: 140px; }
+      .brand .name{ font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="name">ONE MORE</div>
+        <div class="tag">Cocktail, wine and more.</div>
+      </div>
+
+      <div class="search-wrap">
+        <input id="search" class="search" placeholder="Ara: negroni, jameson, latte..." />
+      </div>
+    </div>
+
+    <div id="tabs" class="tabs"></div>
+  </div>
+
+  <main class="container" id="content"></main>
+
+  <footer>
+    One More • Çanakkale
+  </footer>
+
+<script>
+  // === MENU DATA ===
+  const menuData = [
+    {
+      key: "cocktails",
+      title: "Cocktails",
+      subtitle: "Classic • Signature • Hot • Mocktail",
+      groups: [
+        {
+          title: "Classic Cocktails",
+          items: [
+            { name:"NEGRONI", price: 450 },
+            { name:"MUNICH NEGRONI", price: 490 },
+            { name:"MANHATTAN", price: 470 },
+            { name:"OLD FASHIONED", price: 470 },
+            { name:"SAZERAC", price: 490 },
+            { name:"COSMOPOLITAN", price: 450 },
+            { name:"MARGARITA", price: 450 },
+            { name:"DRY MARTINI", price: 470 },
+            { name:"APPLE MARTINI", price: 450 },
+            { name:"ELDERFLOWER MARTINI", price: 450 },
+            { name:"APEROL SPRITZ", price: 470 },
+            { name:"MOJITO", price: 450 },
+            { name:"JAGER MOJITO", price: 450 },
+            { name:"SANGRIA RED", price: 380 },
+            { name:"SANGRIA WHITE", price: 380 },
+            { name:"LONG ISLAND", price: 500 },
+            { name:"WHISKEY SOUR", price: 450 },
+            { name:"ESPRESSO MARTINI", price: 450 },
+          ]
+        },
+        {
+          title: "Signature Cocktails",
+          items: [
+            { name:"ELSA", price: 470 },
+            { name:"BUDAPEŞTE", price: 470 },
+            { name:"IMPERIUM", price: 470 },
+            { name:"ERESHKIGAL", price: 470 },
+            { name:"ROUTE 66", price: 470 },
+            { name:"TAYTIS", price: 550 },
+            { name:"SAURON", price: 470 },
+            { name:"KRAKEN", price: 470 },
+          ]
+        },
+        {
+          title: "Sıcak Kokteyller",
+          items: [
+            { name:"BAILEYS COFFEE", price: 400 },
+            { name:"IRISH COFFEE", price: 410 },
+            { name:"SICAK ŞARAP", price: 250 },
+          ]
+        },
+        {
+          title: "Mocktails",
+          items: [
+            { name:"BUBBLES (TATLI)", price: 300 },
+            { name:"BLOSSOM (TATLI-EKŞİ)", price: 300 },
+            { name:"BUTTERCUP (EKŞİ)", price: 300 },
+          ]
+        }
+      ]
+    },
+
+    {
+      key: "spirits",
+      title: "Spirits",
+      subtitle: "Vodka • Gin • Tequila • Rom • Whiskey • Liquors • Aperitive",
+      groups: [
+        {
+          title: "Vodka",
+          items: [
+            { name:"ABSOLUT (SOFT)", sd:{ single:350, double:500 } },
+            { name:"ABSOLUT + ENERJİ", sd:{ single:370, double:520 } },
+            { name:"ABSOLUT PEARS", sd:{ single:310, double:440 } },
+            { name:"ABSOLUT MANDARIN", sd:{ single:310, double:440 } },
+            { name:"ABSOLUT CITRON", sd:{ single:310, double:440 } },
+            { name:"BELVEDERE", sd:{ single:640, double:940 } },
+          ]
+        },
+        {
+          title: "Gin",
+          items: [
+            { name:"BEEFEATER (SOFT)", sd:{ single:350, double:500 } },
+            { name:"BEEFEATER PINK", sd:{ single:310, double:440 } },
+          ]
+        },
+        {
+          title: "Tequila",
+          items: [
+            { name:"OLMECA SILVER", sd:{ single:310, double:440 } },
+            { name:"OLMECA GOLD", sd:{ single:350, double:500 } },
+          ]
+        },
+        {
+          title: "Rom",
+          items: [
+            { name:"HAVANA 3 ANOS", sd:{ single:310, double:440 } },
+            { name:"BACARDI", sd:{ single:360, double:510 } },
+          ]
+        },
+        {
+          title: "Whiskey • Speyside",
+          items: [
+            { name:"GLENLIVET 12", sd:{ single:590, double:840 } },
+            { name:"CARDHU", sd:{ single:650, double:870 } },
+            { name:"ABERLOUR 12", sd:{ single:690, double:990 } },
+          ]
+        },
+        {
+          title: "Whiskey • Island",
+          items: [
+            { name:"TALISKER", sd:{ single:670, double:890 } },
+          ]
+        },
+        {
+          title: "Whiskey • Scotch",
+          items: [
+            { name:"CHIVAS 12", sd:{ single:310, double:440 } },
+            { name:"BALLANTINE'S FINEST", sd:{ single:360, double:510 } },
+            { name:"J.W. BLACK LABEL", sd:{ single:480, double:570 } },
+            { name:"J.W. RED LABEL", sd:{ single:480, double:570 } },
+          ]
+        },
+        {
+          title: "Whiskey • Irish",
+          items: [
+            { name:"JAMESON", sd:{ single:360, double:510 } },
+            { name:"JAMESON CASK-MASK", sd:{ single:400, double:550 } },
+          ]
+        },
+        {
+          title: "Whiskey • American",
+          items: [
+            { name:"JIM BEAM", sd:{ single:370, double:500 } },
+            { name:"JACK DANIEL'S NO.7", sd:{ single:460, double:600 } },
+          ]
+        },
+        {
+          title: "Liquors",
+          items: [
+            { name:"MALIBU", sd:{ single:330, double:480 } },
+            { name:"TRIPLE SEC", sd:{ single:480, double:610 } },
+            { name:"SAFARI", sd:{ single:330, double:480 } },
+            { name:"LIMONCELLO", sd:{ single:350, double:500 } },
+            { name:"KAHLUA", sd:{ single:350, double:500 } },
+            { name:"BAILEYS", sd:{ single:350, double:500 } },
+            { name:"JAGER", sd:{ single:350, double:470 } },
+            { name:"AMERETTO", sd:{ single:370, double:520 } },
+          ]
+        },
+        {
+          title: "Aperitive",
+          items: [
+            { name:"GARRONE BIANCO", sd:{ single:350, double:500 } },
+            { name:"GARRONE ROSSO", sd:{ single:350, double:500 } },
+            { name:"GARRONE EXTRA DRY", sd:{ single:350, double:500 } },
+            { name:"CAMPARI", sd:{ single:350, double:500 } },
+            { name:"APEROL", sd:{ single:350, double:500 } },
+          ]
+        }
+      ]
+    },
+
+    {
+      key: "shots",
+      title: "Shots",
+      subtitle: "Tek • Çoklu",
+      groups: [
+        {
+          title: "Shot",
+          items: [
+            { name:"OLMECA SILVER", price: 200 },
+            { name:"OLMECA SILVER 6’LI", price: 1000 },
+            { name:"OLMECA GOLD", price: 240 },
+            { name:"OLMECA GOLD 6’LI", price: 1200 },
+            { name:"JAGER", price: 250 },
+            { name:"JAGER 6’LI", price: 1250 },
+            { name:"JAMESON", price: 220 },
+            { name:"JAMESON 6’LI", price: 1100 },
+            { name:"HAVANA", price: 200 },
+            { name:"HAVANA 6’LI", price: 1000 },
+            { name:"KOKTEYL SHOT 6’LI", price: 500 },
+            { name:"KOKTEYL SHOT 12’LI", price: 900 },
+          ]
+        }
+      ]
+    },
+
+    {
+      key: "beerwine",
+      title: "Beer & Wine",
+      subtitle: "Bira • Şarap",
+      groups: [
+        {
+          title: "Beer",
+          items: [
+            { name:"CARLSBERG FIÇI 33CL", price: 150 },
+            { name:"CARLSBERG FIÇI 50CL", price: 180 },
+            { name:"TUBORG 50CL", price: 250 },
+            { name:"CARLSBERG 50CL", price: 270 },
+            { name:"WEIHENSTEPHANER", price: 370 },
+            { name:"SOL", price: 370 },
+          ]
+        },
+        {
+          title: "Wine",
+          items: [
+            { name:"KİLİTBAHİR BEYAZ/KIRMIZI/ROSE", kd:{ kadeh:250, sise:1000 } },
+            { name:"KABATEPE BEYAZ/KIRMIZI/ROSE", kd:{ kadeh:290, sise:1200 } },
+          ]
+        }
+      ]
+    },
+
+    {
+      key: "coffee",
+      title: "Coffee",
+      subtitle: "Sıcak • Soğuk",
+      groups: [
+        {
+          title: "Coffee’s",
+          items: [
+            { name:"ESPRESSO DOUBLE", price: 120 },
+            { name:"ESPRESSO", price: 150 },
+            { name:"AMERICANO", price: 170 },
+            { name:"FİLTRE KAHVE", price: 150 },
+            { name:"LATTE / CAPPUCCINO", price: 170 },
+            { name:"MOCHA CARAMEL", price: 170 },
+            { name:"LATTE WHITE", price: 200 },
+            { name:"MOCHA", price: 200 },
+            { name:"TÜRK KAHVESİ", price: 150 },
+          ]
+        },
+        {
+          title: "Ice Coffee",
+          items: [
+            { name:"ICE AMERICANO", price: 170 },
+            { name:"ICE FİLTRE KAHVE", price: 170 },
+            { name:"ICE LATTE", price: 200 },
+            { name:"ICE CARAMEL LATTE", price: 220 },
+            { name:"ICE MOCHA", price: 200 },
+            { name:"ICE WHITE MOCHA", price: 220 },
+            { name:"COLD BREW", price: 200 },
+          ]
+        }
+      ]
+    },
+
+    {
+      key: "snackssoft",
+      title: "Snacks & Soft",
+      subtitle: "Atıştırmalık • Soft Drinks",
+      groups: [
+        {
+          title: "Snacks",
+          items: [
+            { name:"PATATES KIZARTMASI", price: 200 },
+            { name:"TUZLU FISTIK", price: 100 },
+            { name:"KARIŞIK ÇEREZ", price: 150 },
+            { name:"ŞARKÜTERİ TABAĞI", price: 600 },
+            { name:"CRISPY CHICKEN", price: 280 },
+            { name:"COMBO SEPETİ", price: 480 },
+            { name:"MARGARITA PIZZA", price: 300 },
+            { name:"MULTISTRADA PIZZA", price: 350 },
+          ]
+        },
+        {
+          title: "Soft Drinks",
+          items: [
+            { name:"SU", price: 50 },
+            { name:"SODA", price: 70 },
+            { name:"ENERJİ İÇECEĞİ", price: 180 },
+            { name:"TONİK", price: 120 },
+            { name:"COCA COLA / ZERO", price: 110 },
+            { name:"SPRITE", price: 110 },
+            { name:"ZENCEFİLLİ GAZOZ", price: 110 },
+            { name:"CHURCHILL", price: 90 },
+          ]
+        }
+      ]
+    }
+  ];
+
+  // === RENDER ===
+  const formatTL = (n) => `${n}₺`;
+
+  function buildTabs(){
+    const tabsEl = document.getElementById("tabs");
+    tabsEl.innerHTML = "";
+    menuData.forEach((sec, idx)=>{
+      const btn = document.createElement("div");
+      btn.className = "tab" + (idx===0 ? " active":"");
+      btn.textContent = sec.title;
+      btn.dataset.key = sec.key;
+      btn.onclick = () => {
+        document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+        btn.classList.add("active");
+        const target = document.getElementById("sec-"+sec.key);
+        if(target) target.scrollIntoView({behavior:"smooth", block:"start"});
+      };
+      tabsEl.appendChild(btn);
+    });
+  }
+
+  function itemRight(item){
+    if(item.sd){
+      const wrap = document.createElement("div");
+      wrap.className = "chips";
+      const c = document.createElement("div");
+      c.className = "chip";
+      c.innerHTML = `<small>S</small>${formatTL(item.sd.single)} <small style="margin-left:10px;">D</small>${formatTL(item.sd.double)}`;
+      wrap.appendChild(c);
+      return wrap;
+    }
+    if(item.kd){
+      const wrap = document.createElement("div");
+      wrap.className = "chips";
+      const c = document.createElement("div");
+      c.className = "chip";
+      c.innerHTML = `<small>K</small>${formatTL(item.kd.kadeh)} <small style="margin-left:10px;">Ş</small>${formatTL(item.kd.sise)}`;
+      wrap.appendChild(c);
+      return wrap;
+    }
+    const p = document.createElement("div");
+    p.className = "price";
+    p.textContent = formatTL(item.price);
+    return p;
+  }
+
+  function renderMenu(filterText=""){
+    const content = document.getElementById("content");
+    content.innerHTML = "";
+
+    const q = filterText.trim().toLowerCase();
+
+    menuData.forEach(sec=>{
+      // section wrapper
+      const section = document.createElement("section");
+      section.id = "sec-" + sec.key;
+
+      const head = document.createElement("div");
+      head.className = "section-head";
+      head.innerHTML = `
+        <div>
+          <div class="section-title">${sec.title}</div>
+          <div class="section-sub">${sec.subtitle || ""}</div>
+        </div>
+      `;
+      section.appendChild(head);
+
+      // groups
+      sec.groups.forEach(g=>{
+        // filter group items
+        const items = g.items.filter(it=>{
+          if(!q) return true;
+          return it.name.toLowerCase().includes(q);
+        });
+
+        if(items.length === 0) return;
+
+        const group = document.createElement("div");
+        group.className = "group";
+
+        const gt = document.createElement("div");
+        gt.className = "group-title";
+        gt.textContent = g.title;
+        group.appendChild(gt);
+
+        items.forEach(it=>{
+          const row = document.createElement("div");
+          row.className = "item";
+
+          const left = document.createElement("div");
+          left.className = "item-left";
+          left.innerHTML = `<div class="item-name">${it.name}</div><div class="item-desc"></div>`;
+          row.appendChild(left);
+
+          row.appendChild(itemRight(it));
+          group.appendChild(row);
+        });
+
+        section.appendChild(group);
+      });
+
+      content.appendChild(section);
+    });
+  }
+
+  // Search
+  const searchEl = document.getElementById("search");
+  searchEl.addEventListener("input", (e)=>{
+    renderMenu(e.target.value);
+  });
+
+  buildTabs();
+  renderMenu();
+</script>
+
+</body>
+</html>
