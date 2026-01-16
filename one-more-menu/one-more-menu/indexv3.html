@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#240A08" />
+  <title>One More | Menü</title>
+
+  <style>
+    :root{
+      --bg0:#240A08;
+      --bg1:#4A1410;
+      --bg2:#7A2916;
+      --panel: rgba(0,0,0,.18);
+      --panel2: rgba(0,0,0,.14);
+      --stroke: rgba(242,230,216,.14);
+      --text:#F2E6D8;
+      --muted: rgba(242,230,216,.78);
+      --gold:#C9A24D;
+      --shadow: 0 16px 44px rgba(0,0,0,.38);
+      --r: 18px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", sans-serif;
+      background:
+        radial-gradient(1200px 700px at 18% 0%, rgba(201,162,77,.20), transparent 55%),
+        radial-gradient(900px 520px at 92% 8%, rgba(242,230,216,.10), transparent 58%),
+        linear-gradient(180deg, var(--bg0), var(--bg2) 58%, #37110D 100%);
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+
+    .bg-columns{
+      position: fixed;
+      inset: 0;
+      pointer-events:none;
+      z-index: 0;
+      opacity: .44;
+    }
+    .bg-col{
+      position:absolute;
+      top:-2vh;
+      bottom:-2vh;
+      width:min(240px, 28vw);
+      max-width: 280px;
+      opacity: .9;
+      filter: blur(.2px);
+    }
+    .bg-col.left{ left:-22px; }
+    .bg-col.right{ right:-22px; transform: scaleX(-1); }
+    .bg-col svg{
+      height: 104%;
+      width: 100%;
+      display:block;
+    }
+
+    .app{
+      position: relative;
+      z-index: 1;
+      min-height: 100%;
+    }
+
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(180deg, rgba(36,10,8,.94), rgba(36,10,8,.66));
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(242,230,216,.10);
+    }
+    .topbar-inner{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:flex-end;
+      gap:10px;
+      min-width: 180px;
+    }
+    .brand-mark{
+      width: 10px;
+      height: 34px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--gold), rgba(201,162,77,.20));
+      box-shadow: 0 10px 26px rgba(201,162,77,.18);
+      opacity:.95;
+    }
+    .brand-text{
+      display:flex;
+      flex-direction:column;
+      line-height:1.05;
+    }
+    .brand-text .name{
+      font-weight: 950;
+      letter-spacing: .9px;
+      font-size: 18px;
+    }
+    .brand-text .tag{
+      color: rgba(242,230,216,.72);
+      font-size: 12px;
+      margin-top: 3px;
+      letter-spacing: .15px;
+    }
+
+    .actions{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      width: 58%;
+      max-width: 520px;
+      min-width: 160px;
+    }
+
+    .btn{
+      border: 1px solid var(--stroke);
+      background: rgba(0,0,0,.14);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 14px;
+      cursor:pointer;
+      user-select:none;
+      transition: transform .08s ease, background .16s ease, border-color .16s ease;
+      font-weight: 950;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .btn:hover{ background: rgba(0,0,0,.20); }
+    .btn:active{ transform: scale(.98); }
+    .btn-gold{
+      border-color: rgba(201,162,77,.46);
+      background: rgba(201,162,77,.12);
+    }
+
+    .search{
+      width:100%;
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--stroke);
+      background: rgba(0,0,0,.14);
+      color: var(--text);
+      outline:none;
+    }
+    .search::placeholder{ color: rgba(242,230,216,.55); }
+
+    .wrap{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px 14px 92px;
+    }
+
+    .view{ display:none; animation: fadeUp .18s ease both; }
+    .view.active{ display:block; }
+    @keyframes fadeUp{
+      from{ opacity:0; transform: translateY(7px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    .hero{
+      margin-top: 16px;
+      border: 1px solid var(--stroke);
+      border-radius: var(--r);
+      overflow:hidden;
+      background:
+        radial-gradient(900px 420px at 10% 0%, rgba(201,162,77,.20), transparent 60%),
+        linear-gradient(135deg, rgba(0,0,0,.24), rgba(0,0,0,.10));
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .hero-inner{
+      padding: 18px 16px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 16px;
+    }
+    .hero h1{
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: .2px;
+      font-weight: 950;
+    }
+    .hero p{
+      margin: 8px 0 0;
+      color: rgba(242,230,216,.78);
+      font-size: 13px;
+      line-height: 1.35;
+      max-width: 620px;
+    }
+
+    .grid{
+      margin-top: 14px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 860px){
+      .grid{ grid-template-columns: repeat(2, 1fr); }
+      .actions{ width: 62%; }
+    }
+    @media (max-width: 480px){
+      .grid{ grid-template-columns: 1fr; }
+      .actions{ width: 62%; }
+    }
+
+    .card{
+      border: 1px solid var(--stroke);
+      border-radius: var(--r);
+      box-shadow: 0 12px 34px rgba(0,0,0,.30);
+      overflow:hidden;
+      cursor:pointer;
+      transition: transform .12s ease, border-color .18s ease;
+      min-height: 140px;
+      position: relative;
+      background: rgba(0,0,0,.16);
+    }
+    .card:hover{
+      transform: translateY(-2px);
+      border-color: rgba(201,162,77,.40);
+    }
+
+    .card-media{
+      position:absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 1;
+      filter: saturate(1.05) contrast(1.05);
+      transform: scale(1.02);
+    }
+
+    .card-overlay{
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.20), rgba(0,0,0,.74)),
+        radial-gradient(520px 190px at 22% 8%, rgba(201,162,77,.16), transparent 70%);
+    }
+
+    .card-inner{
+      position:relative;
+      padding: 14px 14px 12px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 12px;
+      min-height: 140px;
+    }
+
+    .card-title{
+      display:flex;
+      flex-direction:column;
+      gap: 6px;
+      max-width: 72%;
+    }
+    .card-title strong{
+      font-size: 15px;
+      letter-spacing:.2px;
+      font-weight: 950;
+    }
+    .card-title span{
+      font-size: 12px;
+      color: rgba(242,230,216,.88);
+      line-height: 1.25;
+    }
+
+    .pill{
+      border: 1px solid rgba(201,162,77,.34);
+      background: rgba(0,0,0,.18);
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 950;
+      color: rgba(242,230,216,.92);
+      white-space: nowrap;
+      box-shadow: 0 10px 22px rgba(0,0,0,.22);
+    }
+
+    .cat-hero{
+      margin-top: 16px;
+      border-radius: var(--r);
+      border: 1px solid var(--stroke);
+      overflow:hidden;
+      position: relative;
+      box-shadow: var(--shadow);
+      background: rgba(0,0,0,.18);
+    }
+    .cat-media{
+      position:absolute;
+      inset:0;
+      background-size: cover;
+      background-position: center;
+      opacity: 1;
+      filter: saturate(1.05) contrast(1.05);
+      transform: scale(1.02);
+    }
+    .cat-overlay{
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.24), rgba(0,0,0,.80)),
+        radial-gradient(860px 320px at 12% 0%, rgba(201,162,77,.18), transparent 70%);
+    }
+    .cat-hero-inner{
+      position:relative;
+      padding: 18px 16px;
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap: 14px;
+      min-height: 150px;
+    }
+    .cat-title{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .cat-title h2{
+      margin:0;
+      font-size: 18px;
+      letter-spacing: .2px;
+      font-weight: 950;
+    }
+    .cat-title .sub{
+      color: rgba(242,230,216,.86);
+      font-size: 12px;
+      max-width: 720px;
+      line-height:1.35;
+    }
+
+    section.menu{
+      margin-top: 12px;
+      border: 1px solid var(--stroke);
+      border-radius: var(--r);
+      overflow:hidden;
+      background: rgba(0,0,0,.18);
+      backdrop-filter: blur(2px);
+      box-shadow: 0 12px 30px rgba(0,0,0,.20);
+    }
+    .group{
+      padding: 14px 14px 6px;
+    }
+    .group-title{
+      margin: 0 0 10px;
+      font-size: 13px;
+      font-weight: 950;
+      color: var(--gold);
+      letter-spacing: .28px;
+      text-transform: uppercase;
+    }
+
+    .item{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(242,230,216,.14);
+    }
+    .item:last-child{ border-bottom:none; }
+
+    .item-name{
+      font-weight: 950;
+      letter-spacing: .18px;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .price{
+      font-weight: 950;
+      font-size: 13px;
+      white-space: nowrap;
+      text-align:right;
+      color: var(--text);
+    }
+    .price .mut{
+      color: rgba(242,230,216,.78);
+      font-weight: 900;
+    }
+
+    .results{
+      margin-top: 12px;
+      border: 1px solid var(--stroke);
+      border-radius: var(--r);
+      overflow:hidden;
+      background: rgba(0,0,0,.16);
+      box-shadow: 0 12px 30px rgba(0,0,0,.20);
+    }
+    .res-row{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(242,230,216,.10);
+      cursor:pointer;
+      transition: background .14s ease;
+    }
+    .res-row:hover{ background: rgba(0,0,0,.18); }
+    .res-row:last-child{ border-bottom:none; }
+    .res-left{
+      display:flex;
+      flex-direction:column;
+      gap: 5px;
+      min-width: 0;
+    }
+    .res-name{
+      font-weight: 950;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .16px;
+      white-space: nowrap;
+      overflow:hidden;
+      text-overflow: ellipsis;
+      max-width: 70vw;
+    }
+    .res-meta{
+      font-size: 12px;
+      color: rgba(242,230,216,.78);
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .chip{
+      border: 1px solid rgba(201,162,77,.34);
+      background: rgba(0,0,0,.16);
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 11px;
+      color: rgba(242,230,216,.90);
+    }
+
+    .to-top{
+      position: fixed;
+      right: 14px;
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      z-index: 80;
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      border: 1px solid rgba(201,162,77,.46);
+      background: rgba(0,0,0,.24);
+      box-shadow: 0 14px 32px rgba(0,0,0,.40);
+      display:none;
+      place-items:center;
+      cursor:pointer;
+      transition: transform .10s ease, background .18s ease;
+    }
+    .to-top:hover{ background: rgba(0,0,0,.32); }
+    .to-top:active{ transform: scale(.98); }
+    .to-top svg{ width: 18px; height: 18px; }
+
+    footer{
+      margin-top: 14px;
+      color: rgba(242,230,216,.68);
+      font-size: 12px;
+      text-align:center;
+      padding-bottom: 10px;
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .view{ animation: none; }
+      .card{ transition:none; }
+      .btn{ transition:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-columns">
+    <div class="bg-col left">
+      <svg viewBox="0 0 120 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="c" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="rgba(242,230,216,0.34)"/>
+            <stop offset="0.5" stop-color="rgba(242,230,216,0.14)"/>
+            <stop offset="1" stop-color="rgba(242,230,216,0.26)"/>
+          </linearGradient>
+          <linearGradient id="g" x1="0" x2="1">
+            <stop offset="0" stop-color="rgba(0,0,0,0.36)"/>
+            <stop offset="1" stop-color="rgba(0,0,0,0)"/>
+          </linearGradient>
+          <linearGradient id="gl" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="rgba(201,162,77,0.28)"/>
+            <stop offset="1" stop-color="rgba(201,162,77,0.06)"/>
+          </linearGradient>
+        </defs>
+        <rect x="16" y="0" width="76" height="900" rx="10" fill="url(#c)" opacity="0.98"/>
+        <rect x="16" y="0" width="10" height="900" fill="url(#g)" opacity="0.28"/>
+        <rect x="86" y="0" width="6" height="900" fill="url(#gl)" opacity="0.16"/>
+        <rect x="10" y="30" width="88" height="46" rx="12" fill="rgba(242,230,216,0.28)"/>
+        <rect x="6" y="70" width="96" height="22" rx="10" fill="rgba(242,230,216,0.20)"/>
+        <rect x="6" y="808" width="96" height="22" rx="10" fill="rgba(242,230,216,0.20)"/>
+        <rect x="10" y="828" width="88" height="46" rx="12" fill="rgba(242,230,216,0.28)"/>
+        <g opacity="0.38" stroke="rgba(242,230,216,1)" stroke-width="2.5">
+          <path d="M22 120h64M22 155h64M22 190h64M22 225h64M22 260h64M22 295h64M22 330h64M22 365h64M22 400h64M22 435h64M22 470h64M22 505h64M22 540h64M22 575h64M22 610h64M22 645h64M22 680h64M22 715h64M22 750h64"/>
+        </g>
+      </svg>
+    </div>
+    <div class="bg-col right">
+      <svg viewBox="0 0 120 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="c2" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="rgba(242,230,216,0.34)"/>
+            <stop offset="0.5" stop-color="rgba(242,230,216,0.14)"/>
+            <stop offset="1" stop-color="rgba(242,230,216,0.26)"/>
+          </linearGradient>
+          <linearGradient id="g2" x1="0" x2="1">
+            <stop offset="0" stop-color="rgba(0,0,0,0.36)"/>
+            <stop offset="1" stop-color="rgba(0,0,0,0)"/>
+          </linearGradient>
+          <linearGradient id="gl2" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="rgba(201,162,77,0.28)"/>
+            <stop offset="1" stop-color="rgba(201,162,77,0.06)"/>
+          </linearGradient>
+        </defs>
+        <rect x="16" y="0" width="76" height="900" rx="10" fill="url(#c2)" opacity="0.98"/>
+        <rect x="16" y="0" width="10" height="900" fill="url(#g2)" opacity="0.28"/>
+        <rect x="86" y="0" width="6" height="900" fill="url(#gl2)" opacity="0.16"/>
+        <rect x="10" y="30" width="88" height="46" rx="12" fill="rgba(242,230,216,0.28)"/>
+        <rect x="6" y="70" width="96" height="22" rx="10" fill="rgba(242,230,216,0.20)"/>
+        <rect x="6" y="808" width="96" height="22" rx="10" fill="rgba(242,230,216,0.20)"/>
+        <rect x="10" y="828" width="88" height="46" rx="12" fill="rgba(242,230,216,0.28)"/>
+        <g opacity="0.38" stroke="rgba(242,230,216,1)" stroke-width="2.5">
+          <path d="M22 120h64M22 155h64M22 190h64M22 225h64M22 260h64M22 295h64M22 330h64M22 365h64M22 400h64M22 435h64M22 470h64M22 505h64M22 540h64M22 575h64M22 610h64M22 645h64M22 680h64M22 715h64M22 750h64"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="app">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark"></div>
+          <div class="brand-text">
+            <div class="name">ONE MORE</div>
+            <div class="tag">Cocktail, wine and more.</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-gold" id="backBtn" style="display:none;">← Kategoriler</button>
+          <input id="search" class="search" placeholder="Ara: negroni, jameson, latte..." />
+        </div>
+      </div>
+    </div>
+
+    <main class="wrap">
+      <div id="homeView" class="view active">
+        <div class="hero">
+          <div class="hero-inner">
+            <div>
+              <h1>Menü</h1>
+              <p>Kategoriyi seç ya da arama yap. QR menü için hızlı ve temiz deneyim.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="categoryGrid" class="grid"></div>
+        <div id="resultsBox" class="results" style="display:none;"></div>
+
+        <footer>One More • Çanakkale</footer>
+      </div>
+
+      <div id="catView" class="view">
+        <div class="cat-hero">
+          <div class="cat-media" id="catMedia"></div>
+          <div class="cat-overlay"></div>
+          <div class="cat-hero-inner">
+            <div class="cat-title">
+              <h2 id="catTitle">Kategori</h2>
+              <div class="sub" id="catSub">Alt başlık</div>
+            </div>
+          </div>
+        </div>
+
+        <section class="menu" id="catMenu"></section>
+
+        <footer>One More • Çanakkale</footer>
+      </div>
+    </main>
+
+    <button class="to-top" id="toTop" aria-label="Yukarı çık">
+      <svg viewBox="0 0 24 24" fill="none" stroke="rgba(242,230,216,.95)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5"/>
+        <path d="M6 11l6-6 6 6"/>
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    const media = {
+      cocktails: { src:"assets/cocktails.webp", pos:"50% 55%", fx:"" },
+      spirits: { src:"assets/spirits.webp", pos:"50% 52%", fx:"" },
+      shots: { src:"assets/shots.webp", pos:"50% 62%", fx:"filter:brightness(1.35) contrast(1.06) saturate(1.05);" },
+      beerwine: { src:"assets/beerwine.webp", pos:"50% 55%", fx:"" },
+      coffee: { src:"assets/coffee.webp", pos:"50% 55%", fx:"" },
+      snackssoft: { src:"assets/snackssoft.webp", pos:"60% 55%", fx:"" }
+    };
+
+    const menuData = [
+      {
+        key: "cocktails",
+        title: "Cocktails",
+        subtitle: "Classic • Signature • Sıcak • Mocktail",
+        tileDesc: "Klasik ve imza kokteyller",
+        groups: [
+          { title: "Classic Cocktails", items: [
+            { name:"NEGRONI", price: 450 },
+            { name:"MUNICH NEGRONI", price: 490 },
+            { name:"MANHATTAN", price: 470 },
+            { name:"OLD FASHIONED", price: 470 },
+            { name:"SAZERAC", price: 490 },
+            { name:"COSMOPOLITAN", price: 450 },
+            { name:"MARGARITA", price: 450 },
+            { name:"DRY MARTINI", price: 470 },
+            { name:"APPLE MARTINI", price: 450 },
+            { name:"ELDER FLOWER MARTINI", price: 450 },
+            { name:"APEROL SPRITZ", price: 470 },
+            { name:"MOJITO", price: 450 },
+            { name:"JAGER MOJITO", price: 450 },
+            { name:"SANGRIA RED", price: 380 },
+            { name:"SANGRIA WHITE", price: 380 },
+            { name:"LONG ISLAND", price: 500 },
+            { name:"WHISKEY SOUR", price: 450 },
+            { name:"ESPRESSO MARTINI", price: 450 }
+          ]},
+          { title: "Signature Cocktails", items: [
+            { name:"ELSA", price: 470 },
+            { name:"BUDAPEŞTE", price: 470 },
+            { name:"IMPERIUM", price: 470 },
+            { name:"ERESHKIGAL", price: 470 },
+            { name:"ROUTE 66", price: 470 },
+            { name:"TAYTIS", price: 550 },
+            { name:"SAURON", price: 470 },
+            { name:"KRAKEN", price: 470 }
+          ]},
+          { title: "Sıcak Kokteyller", items: [
+            { name:"BAILEYS COFFEE", price: 400 },
+            { name:"IRISH COFFEE", price: 410 },
+            { name:"SICAK ŞARAP", price: 250 }
+          ]},
+          { title: "Mocktails", items: [
+            { name:"BUBBLES (TATLI)", price: 300 },
+            { name:"BLOSSOM (TATLI-EKŞİ)", price: 300 },
+            { name:"BUTTERCUP (EKŞİ)", price: 300 }
+          ]}
+        ]
+      },
+      {
+        key: "spirits",
+        title: "Spirits",
+        subtitle: "Vodka • Gin • Tequila • Rom • Whiskey • Liquors • Aperitive",
+        tileDesc: "İçkiler (Single/Double)",
+        groups: [
+          { title: "Vodka", items: [
+            { name:"ABSOLUT (SOFT)", sd:{ single:350, double:500 } },
+            { name:"ABSOLUT + ENERJİ", sd:{ single:370, double:520 } },
+            { name:"ABSOLUT PEARS", sd:{ single:310, double:440 } },
+            { name:"ABSOLUT MANDARIN", sd:{ single:310, double:440 } },
+            { name:"ABSOLUT CITRON", sd:{ single:310, double:440 } },
+            { name:"BELVEDERE", sd:{ single:640, double:940 } }
+          ]},
+          { title: "Gin", items: [
+            { name:"BEEFEATER (SOFT)", sd:{ single:350, double:500 } },
+            { name:"BEEFEATER PINK", sd:{ single:310, double:440 } }
+          ]},
+          { title: "Tequila", items: [
+            { name:"OLMECA SILVER", sd:{ single:310, double:440 } },
+            { name:"OLMECA GOLD", sd:{ single:350, double:500 } }
+          ]},
+          { title: "Rom", items: [
+            { name:"HAVANA 3 ANOS", sd:{ single:310, double:440 } },
+            { name:"BACARDI", sd:{ single:360, double:510 } }
+          ]},
+          { title: "Whiskey • Speyside", items: [
+            { name:"GLENLIVET 12", sd:{ single:590, double:840 } },
+            { name:"CARDHU", sd:{ single:650, double:870 } },
+            { name:"ABERLOUR 12", sd:{ single:690, double:990 } }
+          ]},
+          { title: "Whiskey • Island", items: [
+            { name:"TALISKER", sd:{ single:670, double:890 } }
+          ]},
+          { title: "Whiskey • Scotch", items: [
+            { name:"CHIVAS 12", sd:{ single:310, double:440 } },
+            { name:"BALLANTINES FINEST", sd:{ single:360, double:510 } },
+            { name:"J.W. BLACK LABEL", sd:{ single:480, double:570 } },
+            { name:"J.W. RED LABEL", sd:{ single:480, double:570 } }
+          ]},
+          { title: "Whiskey • Irish", items: [
+            { name:"JAMESON", sd:{ single:360, double:510 } },
+            { name:"JAMESON CASK-MASK", sd:{ single:400, double:550 } }
+          ]},
+          { title: "Whiskey • American", items: [
+            { name:"JIM BEAM", sd:{ single:370, double:500 } },
+            { name:"JACK DANIELS NO 7", sd:{ single:460, double:600 } }
+          ]},
+          { title: "Liquors", items: [
+            { name:"MALIBU", sd:{ single:330, double:480 } },
+            { name:"TRIPLE SEC", sd:{ single:480, double:610 } },
+            { name:"SAFARI", sd:{ single:330, double:480 } },
+            { name:"LIMONCELLO", sd:{ single:350, double:500 } },
+            { name:"KAHLUA", sd:{ single:350, double:500 } },
+            { name:"BAILEYS", sd:{ single:350, double:500 } },
+            { name:"JAGER", sd:{ single:350, double:470 } },
+            { name:"AMERETTO", sd:{ single:370, double:520 } }
+          ]},
+          { title: "Aperitive", items: [
+            { name:"GARRONE BIANCO", sd:{ single:350, double:500 } },
+            { name:"GARRONE ROSSO", sd:{ single:350, double:500 } },
+            { name:"GARRONE EXTRA DRY", sd:{ single:350, double:500 } },
+            { name:"CAMPARI", sd:{ single:350, double:500 } },
+            { name:"APEROL", sd:{ single:350, double:500 } }
+          ]}
+        ]
+      },
+      {
+        key: "shots",
+        title: "Shots",
+        subtitle: "Tek • 6’lı • 12’li",
+        tileDesc: "Shot & set",
+        groups: [
+          { title:"Shot", items: [
+            { name:"OLMECA SILVER", price: 200 },
+            { name:"OLMECA SILVER 6’LI", price: 1000 },
+            { name:"OLMECA GOLD", price: 240 },
+            { name:"OLMECA GOLD 6’LI", price: 1200 },
+            { name:"JAGER", price: 250 },
+            { name:"JAGER 6’LI", price: 1250 },
+            { name:"JAMESON", price: 220 },
+            { name:"JAMESON 6’LI", price: 1100 },
+            { name:"HAVANA", price: 200 },
+            { name:"HAVANA 6’LI", price: 1000 },
+            { name:"KOKTEYL SHOT 6’LI", price: 500 },
+            { name:"KOKTEYL SHOT 12’LI", price: 900 }
+          ]}
+        ]
+      },
+      {
+        key: "beerwine",
+        title: "Beer & Wine",
+        subtitle: "Bira • Şarap",
+        tileDesc: "Kadeh/Şişe",
+        groups: [
+          { title:"Beer", items: [
+            { name:"CARLSBERG FIÇI 33CL", price: 150 },
+            { name:"CARLSBERG FIÇI 50CL", price: 180 },
+            { name:"TUBORG 50CL", price: 250 },
+            { name:"CARLSBERG 50CL", price: 270 },
+            { name:"WEIHENSTEPHANER", price: 370 },
+            { name:"SOL", price: 370 }
+          ]},
+          { title:"Wine", items: [
+            { name:"KİLİTBAHİR BEYAZ/KIRMIZI/ROSE", kd:{ kadeh:250, sise:1000 } },
+            { name:"KABATEPE BEYAZ/KIRMIZI/ROSE", kd:{ kadeh:290, sise:1200 } }
+          ]}
+        ]
+      },
+      {
+        key: "coffee",
+        title: "Coffee",
+        subtitle: "Sıcak • Soğuk",
+        tileDesc: "Kahveler",
+        groups: [
+          { title:"Coffee’s", items: [
+            { name:"ESPRESSO DOUBLE", price: 120 },
+            { name:"ESPRESSO", price: 150 },
+            { name:"AMERICANO", price: 170 },
+            { name:"FİLTRE KAHVE", price: 150 },
+            { name:"LATTE CAPPUCINO", price: 170 },
+            { name:"MOCHA CARAMEL", price: 170 },
+            { name:"LATTE WHITE", price: 200 },
+            { name:"MOCHA", price: 200 },
+            { name:"TÜRK KAHVESİ", price: 150 }
+          ]},
+          { title:"Ice Coffee", items: [
+            { name:"ICE AMERICANO", price: 170 },
+            { name:"ICE FİLTRE KAHVE", price: 170 },
+            { name:"ICE LATTE", price: 200 },
+            { name:"ICE CARAMEL LATTE", price: 220 },
+            { name:"ICE MOCHA", price: 200 },
+            { name:"ICE WHITE MOCHA", price: 220 },
+            { name:"COLD BREW", price: 200 }
+          ]}
+        ]
+      },
+      {
+        key: "snackssoft",
+        title: "Snacks & Soft",
+        subtitle: "Atıştırmalık • Soft Drinks",
+        tileDesc: "Yemek & soft",
+        groups: [
+          { title:"Snacks", items: [
+            { name:"PATATES KIZARTMASI", price: 200 },
+            { name:"TUZLU FISTIK", price: 100 },
+            { name:"KARIŞIK ÇEREZ", price: 150 },
+            { name:"ŞARKÜTERİ TABAĞI", price: 600 },
+            { name:"CRISPY CHICKEN", price: 280 },
+            { name:"COMBO SEPETİ", price: 480 },
+            { name:"MARGARITA PIZZA", price: 300 },
+            { name:"MULTISTRADA PIZZA", price: 350 }
+          ]},
+          { title:"Soft Drinks", items: [
+            { name:"SU", price: 50 },
+            { name:"SODA", price: 70 },
+            { name:"ENERJİ İÇECEĞİ", price: 180 },
+            { name:"TONİK", price: 120 },
+            { name:"COCA COLA / ZERO", price: 110 },
+            { name:"SPRITE", price: 110 },
+            { name:"ZENCEFİLLİ GAZOZ", price: 110 },
+            { name:"CHURCHILL", price: 90 }
+          ]}
+        ]
+      }
+    ];
+
+    const TL = (n) => `${n}₺`;
+
+    function formatPrice(item){
+      if(item.sd){
+        return `<span class="mut">Single</span> ${TL(item.sd.single)} <span class="mut">/ Double</span> ${TL(item.sd.double)}`;
+      }
+      if(item.kd){
+        return `<span class="mut">Kadeh</span> ${TL(item.kd.kadeh)} <span class="mut">/ Şişe</span> ${TL(item.kd.sise)}`;
+      }
+      return `${TL(item.price)}`;
+    }
+
+    const gridEl = document.getElementById("categoryGrid");
+    const homeView = document.getElementById("homeView");
+    const catView  = document.getElementById("catView");
+    const backBtn  = document.getElementById("backBtn");
+    const searchEl = document.getElementById("search");
+    const resultsBox = document.getElementById("resultsBox");
+
+    const catTitle = document.getElementById("catTitle");
+    const catSub   = document.getElementById("catSub");
+    const catMenu  = document.getElementById("catMenu");
+    const catMedia = document.getElementById("catMedia");
+
+    let currentCategory = null;
+
+    const norm = (s) => (s || "").toString().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+
+    function setHash(route){
+      location.hash = route;
+    }
+
+    function showView(which){
+      homeView.classList.remove("active");
+      catView.classList.remove("active");
+
+      if(which === "home"){
+        homeView.classList.add("active");
+        backBtn.style.display = "none";
+        searchEl.placeholder = "Ara: negroni, jameson, latte...";
+      }else{
+        catView.classList.add("active");
+        backBtn.style.display = "inline-block";
+        searchEl.placeholder = "Bu kategoride ara...";
+      }
+      window.scrollTo({top:0, behavior:"instant"});
+    }
+
+    function cardStyleFor(key){
+      const m = media[key] || {};
+      const bg = m.src ? `background-image:url('${m.src}');` : "";
+      const pos = `background-position:${m.pos || "50% 50%"};`;
+      const fx = m.fx || "";
+      return `${bg}${pos}${fx}`;
+    }
+
+    function heroStyleFor(key){
+      const m = media[key] || {};
+      const bg = m.src ? `background-image:url('${m.src}');` : "";
+      const pos = `background-position:${m.pos || "50% 50%"};`;
+      const fx = m.fx || "";
+      return `${bg}${pos}${fx}`;
+    }
+
+    function renderHome(){
+      resultsBox.style.display = "none";
+      resultsBox.innerHTML = "";
+      gridEl.style.display = "grid";
+      gridEl.innerHTML = "";
+
+      menuData.forEach(sec=>{
+        const el = document.createElement("div");
+        el.className = "card";
+        el.onclick = () => setHash(`#/cat/${sec.key}`);
+
+        el.innerHTML = `
+          <div class="card-media" style="${cardStyleFor(sec.key)}"></div>
+          <div class="card-overlay"></div>
+          <div class="card-inner">
+            <div class="card-title">
+              <strong>${sec.title}</strong>
+              <span>${sec.tileDesc || sec.subtitle || ""}</span>
+            </div>
+            <div class="pill">Görüntüle</div>
+          </div>
+        `;
+        gridEl.appendChild(el);
+      });
+    }
+
+    function renderCategory(key, query=""){
+      const sec = menuData.find(s=>s.key===key);
+      if(!sec){
+        currentCategory = null;
+        showView("home");
+        renderHome();
+        return;
+      }
+
+      catTitle.textContent = sec.title;
+      catSub.textContent = sec.subtitle || "";
+      catMedia.setAttribute("style", heroStyleFor(key));
+
+      const q = norm(query.trim());
+      catMenu.innerHTML = "";
+
+      sec.groups.forEach(g=>{
+        const items = g.items.filter(it => !q || norm(it.name).includes(q));
+        if(items.length === 0) return;
+
+        const group = document.createElement("div");
+        group.className = "group";
+        group.innerHTML = `<div class="group-title">${g.title}</div>`;
+
+        items.forEach(it=>{
+          const row = document.createElement("div");
+          row.className = "item";
+          row.innerHTML = `
+            <div class="item-name">${it.name}</div>
+            <div class="price">${formatPrice(it)}</div>
+          `;
+          group.appendChild(row);
+        });
+
+        catMenu.appendChild(group);
+      });
+    }
+
+    function flattenAllItems(){
+      const out = [];
+      menuData.forEach(sec=>{
+        sec.groups.forEach(g=>{
+          g.items.forEach(it=>{
+            out.push({
+              key: sec.key,
+              cat: sec.title,
+              group: g.title,
+              name: it.name,
+              priceHtml: formatPrice(it),
+              hay: norm(`${sec.title} ${g.title} ${it.name}`)
+            });
+          });
+        });
+      });
+      return out;
+    }
+
+    const allItems = flattenAllItems();
+
+    function renderGlobalResults(query){
+      const q = norm(query.trim());
+      if(!q){
+        resultsBox.style.display = "none";
+        resultsBox.innerHTML = "";
+        gridEl.style.display = "grid";
+        return;
+      }
+
+      const hits = allItems.filter(x => x.hay.includes(q)).slice(0, 40);
+
+      gridEl.style.display = "none";
+      resultsBox.style.display = "block";
+      resultsBox.innerHTML = "";
+
+      if(hits.length === 0){
+        resultsBox.innerHTML = `<div class="res-row" style="cursor:default;"><div class="res-left"><div class="res-name">Sonuç bulunamadı</div><div class="res-meta">Farklı bir kelime dene.</div></div><div class="price"></div></div>`;
+        return;
+      }
+
+      hits.forEach(h=>{
+        const row = document.createElement("div");
+        row.className = "res-row";
+        row.onclick = () => setHash(`#/cat/${h.key}`);
+        row.innerHTML = `
+          <div class="res-left">
+            <div class="res-name">${h.name}</div>
+            <div class="res-meta">
+              <span class="chip">${h.cat}</span>
+              <span>${h.group}</span>
+            </div>
+          </div>
+          <div class="price">${h.priceHtml}</div>
+        `;
+        resultsBox.appendChild(row);
+      });
+    }
+
+    function route(){
+      const hash = location.hash || "#/";
+      const m = hash.match(/^#\/cat\/([a-z0-9-]+)$/i);
+
+      if(!m){
+        currentCategory = null;
+        showView("home");
+        renderHome();
+        if(searchEl.value.trim()) renderGlobalResults(searchEl.value);
+        return;
+      }
+
+      currentCategory = m[1];
+      showView("cat");
+      renderCategory(currentCategory, searchEl.value || "");
+    }
+
+    backBtn.addEventListener("click", ()=>{
+      searchEl.value = "";
+      setHash("#/");
+    });
+
+    searchEl.addEventListener("input", ()=>{
+      if(currentCategory){
+        renderCategory(currentCategory, searchEl.value);
+      }else{
+        renderGlobalResults(searchEl.value);
+      }
+    });
+
+    window.addEventListener("hashchange", route);
+
+    const toTop = document.getElementById("toTop");
+    window.addEventListener("scroll", ()=>{
+      if(window.scrollY > 520) toTop.style.display = "grid";
+      else toTop.style.display = "none";
+    });
+    toTop.addEventListener("click", ()=>{
+      window.scrollTo({top:0, behavior:"smooth"});
+    });
+
+    route();
+  </script>
+</body>
+</html>
